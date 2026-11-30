@@ -28,12 +28,6 @@ import {
   overviewItems,
 } from '../data/galleryData'
 
-/* The Overview Tech4Hack tile reuses the Community Collab entry and card so
- * both surfaces stay visually identical. */
-const overviewCollabItem = gallerySections['community-collab']?.find(
-  (item) => item.id === 'tech4hack',
-)
-
 /* Event type → badge colors, matching the Events page palette. */
 const eventTypeStyles = {
   Workshops: {
@@ -198,7 +192,7 @@ const OverviewCard = memo(function OverviewCard({ item, size, dark }) {
 
   if (isHero) {
     return (
-      <div className="glass card-lift group relative flex h-full flex-col overflow-hidden rounded-3xl transition-all duration-300 ease-out hover:-translate-y-1.5 sm:col-span-2 lg:col-span-3">
+      <div className="glass card-lift group relative flex h-full flex-col overflow-hidden rounded-3xl transition-all duration-300 ease-out hover:-translate-y-1.5">
         <div
           className={`pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-linear-to-r from-transparent ${
             dark ? 'via-white/12' : 'via-brand-500/40'
@@ -206,7 +200,7 @@ const OverviewCard = memo(function OverviewCard({ item, size, dark }) {
         />
 
         <div className="grid flex-1 lg:grid-cols-2">
-          <div className="relative aspect-video overflow-hidden lg:aspect-auto lg:h-full">
+          <div className="relative aspect-4/3 overflow-hidden">
             <GalleryCover item={item} accent={item.accent} />
             <div className="absolute left-4 top-4 z-10 flex flex-wrap items-center gap-2">{chip}</div>
           </div>
@@ -804,8 +798,10 @@ const Gallery = () => {
 
   const sizeFor = useCallback((item, index) => {
     if (activeCategory === 'all') {
+      // Overview gives a single featured award the full-width hero treatment;
+      // every other highlight renders as a uniform card so the grid stays
+      // balanced with no awkward gaps.
       if (item.featured === 'hero') return 'hero'
-      if (item.featured === 'wide') return 'wide'
       return undefined
     }
     if (activeCategory === 'awards') {
@@ -835,15 +831,11 @@ const Gallery = () => {
 
     if (activeCategory === 'all') {
       return items.map((item, index) => {
-        const collabItem = item.id === 'ov-tech4hack' ? overviewCollabItem : null
-
+        const size = sizeFor(item, index)
+        const span = size === 'hero' ? 'sm:col-span-2 lg:col-span-full' : ''
         return (
-          <Reveal key={item.id} delay={(index % 3) * 80} className="h-full">
-            {collabItem ? (
-              <CollabCard item={collabItem} dark={dark} />
-            ) : (
-              <OverviewCard item={item} size={sizeFor(item, index)} dark={dark} />
-            )}
+          <Reveal key={item.id} delay={index * 80} className={`h-full ${span}`}>
+            <OverviewCard item={item} size={size} dark={dark} />
           </Reveal>
         )
       })
@@ -937,7 +929,13 @@ const Gallery = () => {
 
       {/* Gallery grid */}
       <section className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-        <div className="grid grid-flow-dense grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={
+            activeCategory === 'all'
+              ? 'grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4'
+              : 'grid grid-flow-dense grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'
+          }
+        >
           {renderGrid()}
         </div>
       </section>

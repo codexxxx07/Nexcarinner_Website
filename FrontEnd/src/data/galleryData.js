@@ -57,7 +57,7 @@ export const categoryMeta = {
     chip: 'The showcase',
     heading: 'Inside Nexcarinner',
     description:
-      "Nexcarinner's visual archive — the projects we build, the communities we partner with, the certificates and awards members earn, and the moments that make it all worth it.",
+      "Nexcarinner's visual archive — the projects we build, the certificates and awards members earn, and the moments that make it all worth it.",
   },
   projects: {
     label: 'Projects',
@@ -500,12 +500,27 @@ export const communityMoments = [
 
 /*
  * ----------------------------------------------------------------
- * Overview — a curated mix of highlights from every other category.
- * Only a handful of items live here; each points back to its
- * category page via `link`. `featured` shapes the bento layout.
+ * Overview — a curated mix of genuine highlights from the
+ * projects, certifications, awards, and community moments
+ * sections. Only a handful of items live here; each points back
+ * to its category page via `link`. A single `featured: 'hero'`
+ * item anchors the layout, and every other item renders as a
+ * uniform card so the grid stays balanced.
  * ----------------------------------------------------------------
  */
 export const overviewItems = [
+  {
+    id: 'ov-award',
+    category: 'awards',
+    title: 'Certificate of Participation',
+    description: 'Recognition from Tech4Hack for taking part in Buildathon 2026.',
+    year: '1st Aug, 2026',
+    image: NexcarinnerCertTeck4Hack,
+    accent: 'from-flare-cyan to-flare-pink',
+    link: '/gallery/awards',
+    linkLabel: 'See the awards',
+    featured: 'hero',
+  },
   {
     id: 'ov-platform',
     category: 'projects',
@@ -517,7 +532,6 @@ export const overviewItems = [
     accent: 'from-brand-500 to-brand-700',
     link: '/gallery/projects',
     linkLabel: 'Browse projects',
-    featured: 'wide',
   },
   {
     id: 'ov-frontend-cert',
@@ -529,40 +543,6 @@ export const overviewItems = [
     accent: 'from-flare-pink to-brand-500',
     link: '/gallery/certifications',
     linkLabel: 'See certifications',
-  },
-  {
-    id: 'ov-tech4hack',
-    category: 'community-collab',
-    title: 'Nexcarinner × Tech4Hack',
-    description:
-      'Official community partner for Buildathon 2026 — workshops, mentorship, and internship opportunities.',
-    image: tech4HackLogo,
-    accent: 'from-flare-cyan to-brand-500',
-    link: '/gallery/community-collab',
-    linkLabel: 'See collaborations',
-  },
-  {
-    id: 'ov-award',
-    category: 'awards',
-    title: 'Certificate of Participation',
-    description: 'Recognition from Tech4Hack for taking part in Buildathon 2026.',
-    year: '1st Aug, 2026',
-    image: NexcarinnerCertTeck4Hack,
-    accent: 'from-flare-cyan to-flare-pink',
-    link: '/gallery/awards',
-    linkLabel: 'See the awards',
-    featured: 'wide',
-  },
-  {
-    id: 'ov-unison',
-    category: 'community-collab',
-    title: 'Nexcarinner × Unison',
-    description:
-      'Nexcarinner joined the Unison Build-A-Thon line-up — an AI-powered build sprint where students code, elevate, compete, and connect.',
-    image: unisonLogo,
-    accent: 'from-flare-cyan to-brand-500',
-    link: '/gallery/community-collab',
-    linkLabel: 'See collaborations',
   },
   {
     id: 'ov-python-cert',
