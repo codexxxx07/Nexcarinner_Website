@@ -23,7 +23,7 @@ const Blog = () => {
         </Reveal>
         <Reveal delay={120}>
           <h1
-            className={`mt-5 font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl transition-colors duration-300 ${
+            className={`mt-5 font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl transition-colors duration-300 ${
               dark ? 'text-white' : 'text-ink-50'
             }`}
           >
@@ -63,7 +63,7 @@ const Blog = () => {
             </h2>
             <p
               className={`mx-auto mt-3 max-w-md text-sm leading-relaxed transition-colors duration-300 sm:text-base ${
-                dark ? 'text-gray-500' : 'text-ink-400'
+                dark ? 'text-gray-400' : 'text-ink-400'
               }`}
             >
               We're working on something interesting. Stay tuned!

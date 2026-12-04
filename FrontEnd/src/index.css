@@ -23,11 +23,13 @@
   --color-ink-900: #f2f0f7;
   --color-ink-950: #faf9fc;
 
+  --color-brand-100: #ede9fe;
   --color-brand-300: #c4b5fd;
   --color-brand-400: #a78bfa;
   --color-brand-500: #8b5cf6;
   --color-brand-600: #7c3aed;
   --color-brand-700: #6d28d9;
+  --color-brand-800: #5b21b6;
   --color-flare-pink: #e879f9;
   --color-flare-cyan: #22d3ee;
 
@@ -68,6 +70,17 @@
   .dark body {
     background-color: #0f0f0f;
     color: #d1d5db;
+  }
+
+  /*
+   * Editorial heading rhythm — balance display lines so a lone word never
+   * dangles on its own line. Individual headings can still override size,
+   * weight or wrapping with utilities.
+   */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
   ::selection {
@@ -173,18 +186,75 @@
       0 26px 52px -24px rgba(34, 29, 58, 0.24);
   }
 
+  /*
+   * Editorial accent type.
+   *
+   * Light mode uses a single, confident brand tone (brand-700) on the near-white
+   * page so hierarchy comes from typography rather than colour effects.
+   * Dark mode uses a richer violet gradient for a premium accent that stays
+   * clearly legible against #0f0f0f.
+   */
   .text-gradient {
-    background: linear-gradient(105deg, #6d28d9, #c026d3 50%, #0891b2);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--color-brand-700);
+  }
+  .dark .text-gradient {
+    color: #a78bfa;
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .dark .text-gradient {
+      background-image: linear-gradient(
+        100deg,
+        #a78bfa 0%,
+        #7c3aed 45%,
+        #c084fc 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
   }
 
+  /*
+   * Hero / display accent only.
+   *
+   * Kept as a gradient because the large hero and 404 numerals benefit from a
+   * little depth, but it is now a restrained violet-to-indigo pass inside the
+   * brand family — no magenta or cyan, and no perceptible colour banding.
+   * Browsers without text clipping fall back to a solid brand colour.
+   */
   .text-gradient-animate {
-    background: linear-gradient(105deg, #6d28d9, #c026d3 50%, #0891b2);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--color-brand-700);
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .text-gradient-animate {
+      background-image: linear-gradient(
+        100deg,
+        var(--color-brand-800) 0%,
+        var(--color-brand-700) 55%,
+        var(--color-brand-600) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    /*
+     * Dark mode keeps the same gradient treatment with deeper, more saturated
+     * violet tones for a rich, premium accent on dark surfaces.
+     */
+    .dark .text-gradient-animate {
+      background-image: linear-gradient(
+        100deg,
+        #a78bfa 0%,
+        #7c3aed 45%,
+        #c084fc 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
   }
 
   .grid-pattern {
@@ -484,7 +554,7 @@
     0 1px 0 rgba(255, 255, 255, 0.04);
 }
 .dark .field::placeholder {
-  color: #6b7280;
+  color: #9ca3af;
 }
 .dark .field:focus {
   border-color: rgba(255, 255, 255, 0.25);

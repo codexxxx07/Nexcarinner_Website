@@ -297,7 +297,7 @@ const TeamCard = ({ member }) => {
           </h3>
           <p
             className={`mt-1.5 text-sm font-medium transition-colors duration-300 ${
-              dark ? "text-gray-500" : "text-ink-500"
+              dark ? "text-gray-400" : "text-ink-500"
             }`}
           >
             {member.role}
@@ -307,7 +307,7 @@ const TeamCard = ({ member }) => {
         {/* Description */}
         <p
           className={`mt-3 text-center text-sm leading-relaxed transition-colors duration-300 ${
-            dark ? "text-gray-500" : "text-ink-400"
+            dark ? "text-gray-400" : "text-ink-400"
           }`}
         >
           {member.description}
@@ -345,7 +345,7 @@ const About = () => {
         </Reveal>
         <Reveal delay={100}>
           <h1
-            className={`mx-auto mt-5 max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl transition-colors duration-300 ${
+            className={`mx-auto mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl transition-colors duration-300 ${
               dark ? "text-white" : "text-ink-50"
             }`}
           >

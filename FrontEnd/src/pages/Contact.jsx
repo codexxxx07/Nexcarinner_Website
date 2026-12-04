@@ -101,7 +101,7 @@ const Contact = () => {
         </Reveal>
         <Reveal delay={100}>
           <h1
-            className={`mx-auto mt-5 max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl transition-colors duration-300 ${
+            className={`mx-auto mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl transition-colors duration-300 ${
               dark ? 'text-white' : 'text-ink-50'
             }`}
           >
@@ -270,7 +270,7 @@ const Contact = () => {
                   <div>
                     <p
                       className={`text-xs uppercase tracking-widest transition-colors duration-300 ${
-                        dark ? 'text-gray-500' : 'text-ink-400'
+                        dark ? 'text-gray-400' : 'text-ink-400'
                       }`}
                     >
                       {item.label}
@@ -361,7 +361,7 @@ const Contact = () => {
                   </p>
                   <p
                     className={`mt-2 text-sm transition-colors duration-300 ${
-                      dark ? 'text-gray-500' : 'text-white/85'
+                      dark ? 'text-gray-400' : 'text-white/85'
                     }`}
                   >
                     We're always open to collaborations that help students grow.
@@ -436,7 +436,7 @@ const Contact = () => {
                   >
                     <p
                       className={`px-6 pb-6 text-sm leading-relaxed transition-colors duration-300 ${
-                        dark ? 'text-gray-500' : 'text-ink-400'
+                        dark ? 'text-gray-400' : 'text-ink-400'
                       }`}
                     >
                       {faq.answer}

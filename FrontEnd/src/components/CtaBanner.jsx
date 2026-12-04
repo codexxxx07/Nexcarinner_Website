@@ -57,7 +57,7 @@ const CtaBanner = ({
 
           <div className="relative">
             <h3
-              className={`font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight transition-colors duration-300 ${
+              className={`font-display text-3xl font-semibold leading-[1.1] tracking-tight transition-colors duration-300 sm:text-4xl lg:text-5xl ${
                 dark ? 'text-white' : 'text-ink-50'
               }`}
             >

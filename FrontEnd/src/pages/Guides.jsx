@@ -94,7 +94,7 @@ const Guides = () => {
         </Reveal>
         <Reveal delay={120}>
           <h1
-            className={`mt-5 font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl transition-colors duration-300 ${
+            className={`mt-5 font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl transition-colors duration-300 ${
               dark ? 'text-white' : 'text-ink-50'
             }`}
           >
@@ -138,7 +138,7 @@ const Guides = () => {
                   </span>
                   <span
                     className={`text-xs transition-colors duration-300 ${
-                      dark ? 'text-gray-600' : 'text-ink-500'
+                      dark ? 'text-gray-400' : 'text-ink-500'
                     }`}
                   >
                     {guide.steps} steps
@@ -157,7 +157,7 @@ const Guides = () => {
                 {/* Description */}
                 <p
                   className={`mt-3 text-sm leading-relaxed transition-colors duration-300 ${
-                    dark ? 'text-gray-500' : 'text-ink-400'
+                    dark ? 'text-gray-400' : 'text-ink-400'
                   }`}
                 >
                   {guide.description}
@@ -168,7 +168,7 @@ const Guides = () => {
                   <span
                     className={`inline-flex items-center gap-1.5 text-sm font-medium transition-all duration-200 ${
                       dark
-                        ? 'text-gray-500 group-hover:text-gray-200'
+                        ? 'text-gray-400 group-hover:text-gray-200'
                         : 'text-ink-400 group-hover:text-brand-700'
                     }`}
                   >

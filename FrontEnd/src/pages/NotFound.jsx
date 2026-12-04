@@ -19,14 +19,14 @@ const NotFound = () => {
     >
       {/* 404 number */}
       <Reveal>
-        <span className="font-display text-[8rem] font-bold leading-none text-gradient-animate sm:text-[12rem]">
+        <span className="font-display text-[8rem] font-semibold leading-none text-gradient-animate sm:text-[12rem]">
           404
         </span>
       </Reveal>
 
       <Reveal delay={80}>
         <h1
-          className={`mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl transition-colors duration-300 ${
+          className={`mt-4 font-display text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl transition-colors duration-300 ${
             dark ? 'text-white' : 'text-ink-50'
           }`}
         >
@@ -37,7 +37,7 @@ const NotFound = () => {
       <Reveal delay={150}>
         <p
           className={`mt-4 max-w-md text-base leading-relaxed transition-colors duration-300 ${
-            dark ? 'text-gray-500' : 'text-ink-400'
+            dark ? 'text-gray-400' : 'text-ink-400'
           }`}
         >
           The page you are looking for does not exist, was moved, or you might

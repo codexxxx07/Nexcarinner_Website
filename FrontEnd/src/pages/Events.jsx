@@ -179,7 +179,7 @@ const EventCard = ({ event, dark, delay }) => {
           {(event.date || event.status) && (
             <span
               className={`flex items-center gap-1.5 text-xs transition-colors duration-300 ${
-                dark ? 'text-gray-500' : 'text-ink-400'
+                dark ? 'text-gray-400' : 'text-ink-400'
               }`}
             >
               <FiCalendar className="h-3.5 w-3.5" />
@@ -263,7 +263,7 @@ const EventCard = ({ event, dark, delay }) => {
           <div
             className={`mt-5 flex items-center gap-6 border-t pt-4 text-sm transition-colors duration-300 ${
               dark
-                ? 'border-white/8 text-gray-500'
+                ? 'border-white/8 text-gray-400'
                 : 'border-ink-800/80 text-ink-400'
             }`}
           >
@@ -300,7 +300,7 @@ const EventCard = ({ event, dark, delay }) => {
 const EmptySection = ({ message, dark }) => (
   <Reveal>
     <div className="glass flex flex-col items-center justify-center rounded-2xl px-6 py-16 text-center">
-      <FiCalendar className={`h-8 w-8 ${dark ? 'text-gray-500' : 'text-ink-300'}`} />
+      <FiCalendar className={`h-8 w-8 ${dark ? 'text-gray-400' : 'text-ink-300'}`} />
       <p
         className={`mt-4 max-w-sm text-sm leading-relaxed transition-colors duration-300 ${
           dark ? 'text-gray-400' : 'text-ink-400'
@@ -337,7 +337,7 @@ const Events = () => {
         </Reveal>
         <Reveal delay={100}>
           <h1
-            className={`mx-auto mt-5 max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl transition-colors duration-300 ${
+            className={`mx-auto mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl transition-colors duration-300 ${
               dark ? 'text-white' : 'text-ink-50'
             }`}
           >

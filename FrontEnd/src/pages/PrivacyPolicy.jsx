@@ -49,7 +49,7 @@ const PrivacyPolicy = () => {
         </Reveal>
         <Reveal delay={100}>
           <h1
-            className={`mx-auto mt-5 max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl transition-colors duration-300 ${
+            className={`mx-auto mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl transition-colors duration-300 ${
               dark ? 'text-white' : 'text-ink-50'
             }`}
           >
@@ -68,7 +68,7 @@ const PrivacyPolicy = () => {
         <Reveal delay={300}>
           <p
             className={`mt-4 text-sm transition-colors duration-300 ${
-              dark ? 'text-gray-600' : 'text-ink-500'
+              dark ? 'text-gray-400' : 'text-ink-500'
             }`}
           >
             Last updated: October 2026

@@ -68,7 +68,7 @@ const Documentation = () => {
         </Reveal>
         <Reveal delay={120}>
           <h1
-            className={`mt-5 font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl transition-colors duration-300 ${
+            className={`mt-5 font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl transition-colors duration-300 ${
               dark ? 'text-white' : 'text-ink-50'
             }`}
           >
@@ -91,7 +91,7 @@ const Documentation = () => {
           <div
             className={`mt-8 inline-flex items-center gap-3 rounded-xl border px-5 py-3 text-sm transition-colors duration-300 ${
               dark
-                ? 'border-white/8 bg-white/4 text-gray-500'
+                ? 'border-white/8 bg-white/4 text-gray-400'
                 : 'border-ink-300/50 bg-white text-ink-400'
             }`}
           >
@@ -130,7 +130,7 @@ const Documentation = () => {
                 {/* Description */}
                 <p
                   className={`mt-2 text-sm leading-relaxed transition-colors duration-300 ${
-                    dark ? 'text-gray-500' : 'text-ink-400'
+                    dark ? 'text-gray-400' : 'text-ink-400'
                   }`}
                 >
                   {section.description}
@@ -143,7 +143,7 @@ const Documentation = () => {
                       <span
                         className={`group/link inline-flex items-center gap-2 text-sm transition-colors duration-200 ${
                           dark
-                            ? 'text-gray-600 hover:text-gray-200'
+                            ? 'text-gray-400 hover:text-gray-200'
                             : 'text-ink-400 hover:text-brand-700'
                         }`}
                       >

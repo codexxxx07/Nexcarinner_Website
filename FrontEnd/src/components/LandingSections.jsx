@@ -91,7 +91,7 @@ export const LandingHero = ({ variant = 'home' }) => {
           </Reveal>
 
           <h1
-            className={`${s.heroTitle} font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl transition-colors duration-300 ${
+            className={`${s.heroTitle} font-display text-5xl font-semibold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl transition-colors duration-300 ${
               dark ? 'text-white' : 'text-ink-50'
             }`}
           >
@@ -143,7 +143,7 @@ export const LandingHero = ({ variant = 'home' }) => {
               <Button asChild variant="outline" size="lg">
                 <Link to="/about" className={dark ? 'text-gray-300' : 'text-ink-300'}>
                   Explore Nexcarinner
-                  <FiArrowUpRight className={`h-4 w-4 ${dark ? 'text-gray-500' : 'text-ink-400'}`} />
+                  <FiArrowUpRight className={`h-4 w-4 ${dark ? 'text-gray-400' : 'text-ink-400'}`} />
                 </Link>
               </Button>
             </div>
@@ -173,7 +173,7 @@ export const LandingHero = ({ variant = 'home' }) => {
                 >
                   4500+ members
                 </p>
-                <p className={`transition-colors duration-300 ${dark ? 'text-gray-500' : 'text-ink-400'}`}>
+                <p className={`transition-colors duration-300 ${dark ? 'text-gray-400' : 'text-ink-400'}`}>
                   learning together every week
                 </p>
               </div>
@@ -192,7 +192,7 @@ export const LandingHero = ({ variant = 'home' }) => {
                     <p className={`text-xs font-semibold ${dark ? 'text-gray-200' : 'text-ink-50'}`}>
                       Annual Hackathon
                     </p>
-                    <p className={`text-xs ${dark ? 'text-gray-500' : 'text-ink-400'}`}>
+                    <p className={`text-xs ${dark ? 'text-gray-400' : 'text-ink-400'}`}>
                       Feb 20 · Registrations open
                     </p>
                   </div>
@@ -219,7 +219,7 @@ export const LandingHero = ({ variant = 'home' }) => {
                     <p className={`text-xs font-semibold ${dark ? 'text-gray-200' : 'text-ink-50'}`}>
                       4500+ members
                     </p>
-                    <p className={`flex items-center gap-1.5 text-xs ${dark ? 'text-gray-500' : 'text-ink-400'}`}>
+                    <p className={`flex items-center gap-1.5 text-xs ${dark ? 'text-gray-400' : 'text-ink-400'}`}>
                       <span className="presence-dot" />
                       120+ active now
                     </p>
@@ -242,7 +242,7 @@ export const LandingAnnouncements = () => {
         <span key={item.text} className="flex items-center">
           <span
             className={`flex items-center gap-2.5 px-7 text-sm font-medium transition-colors duration-300 ${
-              dark ? 'text-gray-500' : 'text-ink-500'
+              dark ? 'text-gray-400' : 'text-ink-500'
             }`}
           >
             <item.icon className={`h-3.5 w-3.5 ${dark ? 'text-gray-400' : 'text-brand-600'}`} />
@@ -306,7 +306,7 @@ export const LandingStats = ({ variant = 'home' }) => {
             />
             <p
               className={`${s.statsLabel} text-sm transition-colors duration-300 ${
-                dark ? 'text-gray-500' : 'text-ink-400'
+                dark ? 'text-gray-400' : 'text-ink-400'
               }`}
             >
               {stat.label}
@@ -473,7 +473,7 @@ export const LandingSkillsMarquee = ({ variant = 'home' }) => {
         <Reveal>
           <p
             className={`${s.skillsLabel} text-center text-xs font-semibold uppercase tracking-[0.2em] transition-colors duration-300 ${
-              dark ? 'text-gray-600' : 'text-ink-400'
+              dark ? 'text-gray-400' : 'text-ink-400'
             }`}
           >
             Wherever you are in tech — there's a seat for you
@@ -644,7 +644,7 @@ export const LandingSpotlight = ({ variant = 'home' }) => {
                   </p>
                   <p
                     className={`mt-1 text-xs uppercase tracking-widest transition-colors duration-300 ${
-                      dark ? 'text-gray-500' : 'text-ink-400'
+                      dark ? 'text-gray-400' : 'text-ink-400'
                     }`}
                   >
                     {chip.label}
@@ -745,7 +745,7 @@ export const LandingGroups = () => {
                   key={item}
                   className={`flex items-center gap-3 text-sm transition-colors duration-200 ${
                     dark
-                      ? 'text-gray-500 group-hover:text-gray-300'
+                      ? 'text-gray-400 group-hover:text-gray-300'
                       : 'text-ink-400 group-hover:text-ink-50'
                   }`}
                 >

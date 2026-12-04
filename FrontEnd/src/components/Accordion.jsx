@@ -37,7 +37,7 @@ const AccordionItem = ({ question, answer, isOpen, onToggle }) => {
         <FiChevronDown
           className={`ml-4 h-5 w-5 shrink-0 transition-all duration-300 ${
             isOpen ? 'rotate-180' : 'rotate-0'
-          } ${dark ? 'text-gray-500' : 'text-ink-400'}`}
+          } ${dark ? 'text-gray-400' : 'text-ink-400'}`}
         />
       </button>
 

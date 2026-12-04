@@ -100,7 +100,7 @@ const Footer = () => {
             </div>
             <p
               className={`mt-4 max-w-sm text-sm leading-relaxed transition-colors duration-300 ${
-                dark ? 'text-gray-500' : 'text-ink-400'
+                dark ? 'text-gray-400' : 'text-ink-400'
               }`}
             >
               A community for students to learn, connect, discover opportunities and grow together.
@@ -123,7 +123,7 @@ const Footer = () => {
           <div className="lg:col-span-2">
             <h4
               className={`font-display text-sm font-semibold uppercase tracking-widest transition-colors duration-300 ${
-                dark ? 'text-gray-500' : 'text-ink-500'
+                dark ? 'text-gray-400' : 'text-ink-500'
               }`}
             >
               Explore
@@ -141,7 +141,7 @@ const Footer = () => {
                     to={link.to}
                     className={`group inline-flex items-center gap-2 transition-colors duration-200 cursor-target ${
                       dark
-                        ? 'text-gray-500 hover:text-white'
+                        ? 'text-gray-400 hover:text-white'
                         : 'text-ink-400 hover:text-brand-700'
                     }`}
                   >
@@ -163,7 +163,7 @@ const Footer = () => {
           <div className="lg:col-span-2">
             <h4
               className={`font-display text-sm font-semibold uppercase tracking-widest transition-colors duration-300 ${
-                dark ? 'text-gray-500' : 'text-ink-500'
+                dark ? 'text-gray-400' : 'text-ink-500'
               }`}
             >
               Resources
@@ -175,7 +175,7 @@ const Footer = () => {
                     to={item.to}
                     className={`group inline-flex items-center gap-2 transition-colors duration-200 cursor-target ${
                       dark
-                        ? 'text-gray-500 hover:text-white'
+                        ? 'text-gray-400 hover:text-white'
                         : 'text-ink-400 hover:text-brand-700'
                     }`}
                   >
@@ -197,14 +197,14 @@ const Footer = () => {
           <div className="lg:col-span-4">
             <h4
               className={`font-display text-sm font-semibold uppercase tracking-widest transition-colors duration-300 ${
-                dark ? 'text-gray-500' : 'text-ink-500'
+                dark ? 'text-gray-400' : 'text-ink-500'
               }`}
             >
               Stay in the loop
             </h4>
             <ul
               className={`mt-4 space-y-2.5 text-sm transition-colors duration-300 ${
-                dark ? 'text-gray-500' : 'text-ink-400'
+                dark ? 'text-gray-400' : 'text-ink-400'
               }`}
             >
               <li className="flex items-center gap-3">
@@ -215,7 +215,7 @@ const Footer = () => {
                   href="mailto:nexcarinner.support@gmail.com"
                   className={`transition-colors duration-200 cursor-target ${
                     dark
-                      ? 'text-gray-500 hover:text-white'
+                      ? 'text-gray-400 hover:text-white'
                       : 'text-ink-400 hover:text-brand-700'
                   }`}
                 >
@@ -261,7 +261,7 @@ const Footer = () => {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@email.com"
                     aria-label="Email address"
-                    className={`w-full bg-transparent px-5 py-3 text-sm placeholder:text-gray-500 focus:outline-none transition-colors duration-300 ${
+                    className={`w-full bg-transparent px-5 py-3 text-sm placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none transition-colors duration-300 ${
                       dark ? 'text-gray-200' : 'text-ink-50'
                     }`}
                     required
@@ -282,7 +282,7 @@ const Footer = () => {
         <div
           className={`mt-10 flex flex-col items-center justify-between gap-4 border-t pt-6 text-xs transition-colors duration-300 sm:flex-row ${
             dark
-              ? 'border-white/8 text-gray-600'
+              ? 'border-white/8 text-gray-400'
               : 'border-ink-800/80 text-ink-400'
           }`}
         >

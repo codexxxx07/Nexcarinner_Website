@@ -118,7 +118,7 @@ const FAQ = () => {
         </Reveal>
         <Reveal delay={120}>
           <h1
-            className={`mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl transition-colors duration-300 ${
+            className={`mt-4 font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl transition-colors duration-300 ${
               dark ? 'text-white' : 'text-ink-50'
             }`}
           >
@@ -145,7 +145,7 @@ const FAQ = () => {
                 {/* Category heading */}
                 <h2
                   className={`mb-4 font-display text-xs font-bold uppercase tracking-widest transition-colors duration-300 ${
-                    dark ? 'text-gray-600' : 'text-ink-500'
+                    dark ? 'text-gray-400' : 'text-ink-500'
                   }`}
                 >
                   {section.category}
@@ -176,7 +176,7 @@ const FAQ = () => {
             </span>
             <p
               className={`mt-2.5 text-sm transition-colors duration-300 ${
-                dark ? 'text-gray-500' : 'text-ink-400'
+                dark ? 'text-gray-400' : 'text-ink-400'
               }`}
             >
               We are active on Discord every day. Come say hi.

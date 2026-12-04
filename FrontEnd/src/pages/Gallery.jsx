@@ -326,7 +326,7 @@ const CollabCard = memo(function CollabCard({ item, size, dark }) {
         <div className="mt-auto pt-4">
           <span
             className={`inline-flex items-center gap-2 text-xs font-semibold transition-colors duration-300 ${
-              dark ? 'text-gray-500' : 'text-ink-400'
+              dark ? 'text-gray-400' : 'text-ink-400'
             }`}
           >
             <FiUsers className="h-3.5 w-3.5" />
@@ -648,7 +648,7 @@ const EventCard = memo(function EventCard({ item, size, dark }) {
         <div className="mt-auto pt-4">
           <div
             className={`flex items-center justify-between gap-3 border-t pt-3.5 text-sm transition-colors duration-300 ${
-              dark ? 'border-white/8 text-gray-500' : 'border-ink-800/70 text-ink-400'
+              dark ? 'border-white/8 text-gray-400' : 'border-ink-800/70 text-ink-400'
             }`}
           >
             <span className="flex items-center gap-1.5">
@@ -754,7 +754,7 @@ const EmptyGalleryState = memo(function EmptyGalleryState({ dark }) {
     <div className="col-span-full">
       <Reveal>
         <div className="glass flex flex-col items-center justify-center rounded-3xl px-6 py-16 text-center">
-          <FiHeart className={`h-8 w-8 ${dark ? 'text-gray-500' : 'text-ink-300'}`} />
+          <FiHeart className={`h-8 w-8 ${dark ? 'text-gray-400' : 'text-ink-300'}`} />
           <p
             className={`mt-4 max-w-sm text-sm leading-relaxed transition-colors duration-300 ${
               dark ? 'text-gray-400' : 'text-ink-400'
@@ -879,13 +879,13 @@ const Gallery = () => {
               text="Inside Nexcarinner"
               wordClassNames={['', 'text-gradient-animate']}
               delay={60}
-              className={`mx-auto mt-5 max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl transition-colors duration-300 ${
+              className={`mx-auto mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl transition-colors duration-300 ${
                 dark ? 'text-white' : 'text-ink-50'
               }`}
             />
           ) : (
             <h1
-              className={`mx-auto mt-5 max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl transition-colors duration-300 ${
+              className={`mx-auto mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl transition-colors duration-300 ${
                 dark ? 'text-white' : 'text-ink-50'
               }`}
             >
