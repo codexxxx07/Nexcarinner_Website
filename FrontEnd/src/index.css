@@ -725,21 +725,13 @@
 .text-balance { text-wrap: balance; }
 
 
-/* Reveal elements need opacity + transform in their transition-property so
-   the scroll-reveal animation works correctly. The global `*` theme-transition
-   rule is now gated on .theme-transitioning, so this unlayered rule ensures
-   reveal elements always animate their opacity/transform (for scroll-reveal)
-   AND color/background (for dark mode) without depending on the global rule.
-   PERF: The previous rule matched every descendant of every Reveal element
-   (`.reveal *`) forcing the browser to style-recalc 150-300+ elements on
-   every interaction (tab click, scroll, hover). Split into two focused rules:
-   — The container gets opacity+transform (required for scroll-reveal).
-   — Children inherit color properties naturally via the cascade; no forced
-     re-match needed since Tailwind's transition-colors utility handles them
-     on the specific elements that actually transition colors. */
-.reveal {
-  transition-property: opacity, transform;
-}
+/*
+ * NOTE: `.reveal` is declared once, with the scroll-reveal styles, next to
+ * the @media (prefers-reduced-motion) block. A second identical
+ * `transition-property: opacity, transform` rule used to live here — it only
+ * restated the values the first rule already sets, so it was removed to keep
+ * one source of truth for the reveal transition.
+ */
 
 /* ============================================================
  * NEUMORPHIC NAVBAR

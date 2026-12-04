@@ -133,10 +133,25 @@ const TargetCursor = ({
     }
 
     const cursor = cursorRef.current;
-    cornersRef.current = cursor.querySelectorAll('.target-cursor-corner');
+    /*
+     * Store the corners as an Array once. The GSAP ticker ran
+     * Array.from(cornersRef.current) on every animation frame while a
+     * target was hovered — a fresh 4-element array per frame for a
+     * NodeList that never changes.
+     */
+    cornersRef.current = Array.from(cursor.querySelectorAll('.target-cursor-corner'));
 
     containingBlockRef.current = getContainingBlock(cursor);
-    const getOffset = () => getContainingBlockOffset(containingBlockRef.current);
+
+    /*
+     * The containing-block offset only changes when the layout changes,
+     * but it was measured with getBoundingClientRect() on every single
+     * mousemove (up to 1000x/s on high-polling mice), forcing a layout
+     * flush inside the hottest pointer path. Cache it and refresh it on
+     * resize, which is the only thing that can move the block.
+     */
+    let offsetCache = getContainingBlockOffset(containingBlockRef.current);
+    const getOffset = () => offsetCache;
 
     let activeTarget = null;
     let currentLeaveHandler = null;
@@ -179,7 +194,7 @@ const TargetCursor = ({
       const cursorX = gsap.getProperty(cursorRef.current, 'x');
       const cursorY = gsap.getProperty(cursorRef.current, 'y');
 
-      const corners = Array.from(cornersRef.current);
+      const corners = cornersRef.current;
       corners.forEach((corner, i) => {
         const currentX = gsap.getProperty(corner, 'x');
         const currentY = gsap.getProperty(corner, 'y');
@@ -216,7 +231,17 @@ const TargetCursor = ({
     };
     window.addEventListener('mousemove', moveHandler);
 
-    const scrollHandler = () => {
+    /*
+     * Coalesce the scroll check into one rAF. Lenis emits scroll events
+     * continuously while scrolling, and each one ran a document.elementFromPoint
+     * hit test (a forced layout) synchronously in the event handler. Doing it
+     * once per frame instead is the same check at the same moments of the
+     * animation, without the per-event layout thrash.
+     */
+    let scrollRafId = null;
+
+    const runScrollCheck = () => {
+      scrollRafId = null;
       if (!activeTarget || !cursorRef.current) return;
       const { x: offsetX, y: offsetY } = getOffset();
       const mouseX = gsap.getProperty(cursorRef.current, 'x') + offsetX;
@@ -230,6 +255,11 @@ const TargetCursor = ({
           currentLeaveHandler();
         }
       }
+    };
+
+    const scrollHandler = () => {
+      if (!activeTarget || scrollRafId) return;
+      scrollRafId = requestAnimationFrame(runScrollCheck);
     };
     window.addEventListener('scroll', scrollHandler, { passive: true });
 
@@ -275,7 +305,7 @@ const TargetCursor = ({
       }
 
       activeTarget = target;
-      const corners = Array.from(cornersRef.current);
+      const corners = cornersRef.current;
       corners.forEach(corner => gsap.killTweensOf(corner, 'x,y'));
 
       gsap.killTweensOf(cursorRef.current, 'rotation');
@@ -335,7 +365,7 @@ const TargetCursor = ({
         activeTarget = null;
 
         if (cursorColorOnTarget && cornersRef.current) {
-          gsap.to(Array.from(cornersRef.current), {
+          gsap.to(cornersRef.current, {
             borderColor: cursorColor,
             duration: 0.15,
             ease: 'power2.out'
@@ -350,7 +380,7 @@ const TargetCursor = ({
         }
 
         if (cornersRef.current) {
-          const corners = Array.from(cornersRef.current);
+          const corners = cornersRef.current;
           gsap.killTweensOf(corners, 'x,y');
           const { cornerSize } = constants;
           const positions = [
@@ -405,6 +435,7 @@ const TargetCursor = ({
 
     const resizeHandler = () => {
       containingBlockRef.current = getContainingBlock(cursor);
+      offsetCache = getContainingBlockOffset(containingBlockRef.current);
     };
     window.addEventListener('resize', resizeHandler);
 
@@ -429,6 +460,13 @@ const TargetCursor = ({
       if (resumeTimeout) {
         clearTimeout(resumeTimeout);
         resumeTimeout = null;
+      }
+
+      /* A pending scroll check would otherwise call elementFromPoint after
+         unmount, against a torn-down cursor element. */
+      if (scrollRafId) {
+        cancelAnimationFrame(scrollRafId);
+        scrollRafId = null;
       }
 
       spinTl.current?.kill();

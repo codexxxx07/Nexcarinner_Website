@@ -36,14 +36,41 @@ const ShapeGrid = ({
     const hexHoriz = squareSize * 1.5;
     const hexVert = squareSize * Math.sqrt(3);
 
+    /*
+     * Cached canvas rect for pointer hit-testing.
+     * The canvas is position:fixed inside a fixed wrapper, so its box only
+     * changes on resize. Reading getBoundingClientRect() on every pointer
+     * frame forced a style/layout flush in the middle of the rAF callback;
+     * caching removes that from the hot path.
+     */
+    let canvasRect = null;
+
+    /*
+     * Resize is coalesced into one rAF and skipped when the pixel size is
+     * unchanged. Before this, every resize event (mobile URL-bar collapse,
+     * touch keyboard, window drag) reallocated the canvas backing store and
+     * read offsetWidth/offsetHeight synchronously — a forced layout plus a
+     * multi-megabyte buffer reallocation per event. Same visual result.
+     */
+    let resizeRafId = null;
+
     const resizeCanvas = () => {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
+      resizeRafId = null;
+      const width = canvas.offsetWidth;
+      const height = canvas.offsetHeight;
+      if (canvas.width === width && canvas.height === height) return;
+      canvas.width = width;
+      canvas.height = height;
       numSquaresX.current = Math.ceil(canvas.width / squareSize) + 1;
       numSquaresY.current = Math.ceil(canvas.height / squareSize) + 1;
+      canvasRect = null;
     };
 
-    window.addEventListener('resize', resizeCanvas);
+    const scheduleResize = () => {
+      if (!resizeRafId) resizeRafId = requestAnimationFrame(resizeCanvas);
+    };
+
+    window.addEventListener('resize', scheduleResize);
     resizeCanvas();
 
     const drawHex = (cx, cy, size) => {
@@ -89,23 +116,30 @@ const ShapeGrid = ({
         const cols = Math.ceil(canvas.width / hexHoriz) + 3;
         const rows = Math.ceil(canvas.height / hexVert) + 3;
 
+        /* One style assignment per frame instead of one per cell: the
+         * browser no longer re-parses the same colour string hundreds of
+         * times per frame. Rendered output is identical. */
+        ctx.strokeStyle = borderColorRef.current;
+        const hoverFill = hoverFillColorRef.current;
+        const hasHover = cellOpacities.current.size > 0;
+
         for (let col = -2; col < cols; col++) {
           for (let row = -2; row < rows; row++) {
             const cx = col * hexHoriz + offsetX;
             const cy = row * hexVert + ((col + colShift) % 2 !== 0 ? hexVert / 2 : 0) + offsetY;
 
-            const cellKey = `${col},${row}`;
-            const alpha = cellOpacities.current.get(cellKey);
-            if (alpha) {
-              ctx.globalAlpha = alpha;
-              drawHex(cx, cy, squareSize);
-              ctx.fillStyle = hoverFillColorRef.current;
-              ctx.fill();
-              ctx.globalAlpha = 1;
+            if (hasHover) {
+              const alpha = cellOpacities.current.get(`${col},${row}`);
+              if (alpha) {
+                ctx.globalAlpha = alpha;
+                drawHex(cx, cy, squareSize);
+                ctx.fillStyle = hoverFill;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+              }
             }
 
             drawHex(cx, cy, squareSize);
-            ctx.strokeStyle = borderColorRef.current;
             ctx.stroke();
           }
         }
@@ -119,24 +153,28 @@ const ShapeGrid = ({
         const cols = Math.ceil(canvas.width / halfW) + 4;
         const rows = Math.ceil(canvas.height / squareSize) + 4;
 
+        ctx.strokeStyle = borderColorRef.current;
+        const hoverFill = hoverFillColorRef.current;
+        const hasHover = cellOpacities.current.size > 0;
+
         for (let col = -2; col < cols; col++) {
           for (let row = -2; row < rows; row++) {
             const cx = col * halfW + offsetX;
             const cy = row * squareSize + squareSize / 2 + offsetY;
             const flip = ((col + colShift + row + rowShift) % 2 + 2) % 2 !== 0;
 
-            const cellKey = `${col},${row}`;
-            const alpha = cellOpacities.current.get(cellKey);
-            if (alpha) {
-              ctx.globalAlpha = alpha;
-              drawTriangle(cx, cy, squareSize, flip);
-              ctx.fillStyle = hoverFillColorRef.current;
-              ctx.fill();
-              ctx.globalAlpha = 1;
+            if (hasHover) {
+              const alpha = cellOpacities.current.get(`${col},${row}`);
+              if (alpha) {
+                ctx.globalAlpha = alpha;
+                drawTriangle(cx, cy, squareSize, flip);
+                ctx.fillStyle = hoverFill;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+              }
             }
 
             drawTriangle(cx, cy, squareSize, flip);
-            ctx.strokeStyle = borderColorRef.current;
             ctx.stroke();
           }
         }
@@ -147,23 +185,27 @@ const ShapeGrid = ({
         const cols = Math.ceil(canvas.width / squareSize) + 3;
         const rows = Math.ceil(canvas.height / squareSize) + 3;
 
+        ctx.strokeStyle = borderColorRef.current;
+        const hoverFill = hoverFillColorRef.current;
+        const hasHover = cellOpacities.current.size > 0;
+
         for (let col = -2; col < cols; col++) {
           for (let row = -2; row < rows; row++) {
             const cx = col * squareSize + squareSize / 2 + offsetX;
             const cy = row * squareSize + squareSize / 2 + offsetY;
 
-            const cellKey = `${col},${row}`;
-            const alpha = cellOpacities.current.get(cellKey);
-            if (alpha) {
-              ctx.globalAlpha = alpha;
-              drawCircle(cx, cy, squareSize);
-              ctx.fillStyle = hoverFillColorRef.current;
-              ctx.fill();
-              ctx.globalAlpha = 1;
+            if (hasHover) {
+              const alpha = cellOpacities.current.get(`${col},${row}`);
+              if (alpha) {
+                ctx.globalAlpha = alpha;
+                drawCircle(cx, cy, squareSize);
+                ctx.fillStyle = hoverFill;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+              }
             }
 
             drawCircle(cx, cy, squareSize);
-            ctx.strokeStyle = borderColorRef.current;
             ctx.stroke();
           }
         }
@@ -174,21 +216,25 @@ const ShapeGrid = ({
         const cols = Math.ceil(canvas.width / squareSize) + 3;
         const rows = Math.ceil(canvas.height / squareSize) + 3;
 
+        ctx.strokeStyle = borderColorRef.current;
+        const hoverFill = hoverFillColorRef.current;
+        const hasHover = cellOpacities.current.size > 0;
+
         for (let col = -2; col < cols; col++) {
           for (let row = -2; row < rows; row++) {
             const sx = col * squareSize + offsetX;
             const sy = row * squareSize + offsetY;
 
-            const cellKey = `${col},${row}`;
-            const alpha = cellOpacities.current.get(cellKey);
-            if (alpha) {
-              ctx.globalAlpha = alpha;
-              ctx.fillStyle = hoverFillColorRef.current;
-              ctx.fillRect(sx, sy, squareSize, squareSize);
-              ctx.globalAlpha = 1;
+            if (hasHover) {
+              const alpha = cellOpacities.current.get(`${col},${row}`);
+              if (alpha) {
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = hoverFill;
+                ctx.fillRect(sx, sy, squareSize, squareSize);
+                ctx.globalAlpha = 1;
+              }
             }
 
-            ctx.strokeStyle = borderColorRef.current;
             ctx.strokeRect(sx, sy, squareSize, squareSize);
           }
         }
@@ -226,8 +272,17 @@ const ShapeGrid = ({
       requestRef.current = requestAnimationFrame(updateAnimation);
     };
 
+    /*
+     * Reused across frames instead of allocating a fresh Map ~60 times a
+     * second. clear() on the same instance gives identical behaviour with
+     * zero garbage, and the cell keys are only built on the frames where
+     * the hover map actually has entries.
+     */
+    const opacityTargets = new Map();
+
     const updateCellOpacities = () => {
-      const targets = new Map();
+      const targets = opacityTargets;
+      targets.clear();
 
       if (hoveredSquare.current) {
         targets.set(`${hoveredSquare.current.x},${hoveredSquare.current.y}`, 1);
@@ -273,7 +328,8 @@ const ShapeGrid = ({
 
     const processMouseMove = () => {
       mouseRafId = null;
-      const rect = canvas.getBoundingClientRect();
+      if (!canvasRect) canvasRect = canvas.getBoundingClientRect();
+      const rect = canvasRect;
       const mouseX = pendingMouseX - rect.left;
       const mouseY = pendingMouseY - rect.top;
 
@@ -423,7 +479,11 @@ const ShapeGrid = ({
     tryStart();
 
     return () => {
-      window.removeEventListener('resize', resizeCanvas);
+      window.removeEventListener('resize', scheduleResize);
+      if (resizeRafId) {
+        cancelAnimationFrame(resizeRafId);
+        resizeRafId = null;
+      }
       tryStop();
       io.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
